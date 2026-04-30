@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rate My Wait - Loan Calculator</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="container-lg py-4">
+
+  <h1 class="mb-4">Rate My Wait - Loan Calculator</h1>
+
+  <div class="row g-4">
+
+    <!-- ── Input panel ── -->
+    <div class="col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+
+          <h6 class="card-subtitle mb-3 text-muted text-uppercase">Loan</h6>
+
+          <div class="mb-3">
+            <label for="loan-amount" class="form-label small mb-1">Loan Amount</label>
+            <input type="number" id="loan-amount" class="form-control form-control-sm" value="300000" min="0" step="1000">
+          </div>
+
+          <div class="mb-3">
+            <label for="interest-rate" class="form-label small mb-1">Annual Interest Rate (%)</label>
+            <input type="number" id="interest-rate" class="form-control form-control-sm" value="3.5" min="0" max="20" step="0.1">
+            <input type="range" id="interest-rate-slider" class="form-range mt-1" min="0" max="20" step="0.1" value="3.5">
+          </div>
+
+          <div class="mb-4">
+            <label for="loan-months" class="form-label small mb-1">Loan Term (months)</label>
+            <input type="number" id="loan-months" class="form-control form-control-sm" value="360" min="1" max="600" step="1">
+            <input type="range" id="loan-months-slider" class="form-range mt-1" min="1" max="600" step="1" value="360">
+          </div>
+
+          <h6 class="card-subtitle mb-3 text-muted text-uppercase">Strategy</h6>
+
+          <div class="mb-3">
+            <label for="monthly-budget" class="form-label small mb-1">Monthly Budget</label>
+            <input type="number" id="monthly-budget" class="form-control form-control-sm" value="500" min="0" step="10">
+            <input type="range" id="monthly-budget-slider" class="form-range mt-1" min="0" max="5000" step="10" value="500">
+          </div>
+
+          <div class="mb-3">
+            <label for="budget-increase" class="form-label small mb-1">Annual Budget Increase (%)</label>
+            <input type="number" id="budget-increase" class="form-control form-control-sm" value="0" min="0" max="20" step="0.1">
+            <input type="range" id="budget-increase-slider" class="form-range mt-1" min="0" max="20" step="0.1" value="0">
+          </div>
+
+          <div class="mb-4">
+            <label for="saving-months" class="form-label small mb-1">Saving Period — Scenario A (months)</label>
+            <input type="number" id="saving-months" class="form-control form-control-sm" value="24" min="0" max="240" step="1">
+            <input type="range" id="saving-months-slider" class="form-range mt-1" min="0" max="240" step="1" value="24">
+          </div>
+
+          <h6 class="card-subtitle mb-3 text-muted text-uppercase">Rent — Scenario A</h6>
+
+          <div class="mb-3">
+            <label for="monthly-rent" class="form-label small mb-1">Monthly Rent</label>
+            <input type="number" id="monthly-rent" class="form-control form-control-sm" value="1000" min="0" step="10">
+            <input type="range" id="monthly-rent-slider" class="form-range mt-1" min="0" max="5000" step="10" value="1000">
+          </div>
+
+          <div class="mb-0">
+            <label for="rent-increase" class="form-label small mb-1">Annual Rent Increase (%)</label>
+            <input type="number" id="rent-increase" class="form-control form-control-sm" value="3" min="0" max="20" step="0.1">
+            <input type="range" id="rent-increase-slider" class="form-range mt-1" min="0" max="20" step="0.1" value="3">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Output panel ── -->
+    <div class="col-xl-8">
+
+      <!-- Baseline row -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+          <label class="form-label fw-semibold">Monthly Payment</label>
+          <input type="text" id="monthly-payment" class="form-control" readonly>
+        </div>
+        <div class="col-6 col-md-4">
+          <label class="form-label fw-semibold">Baseline Total Cost</label>
+          <input type="text" id="baseline-cost" class="form-control" readonly>
+        </div>
+        <div class="col-6 col-md-4">
+          <label class="form-label fw-semibold">Saved After Period (A)</label>
+          <input type="text" id="total-savings" class="form-control" readonly>
+        </div>
+      </div>
+
+      <!-- Scenario comparison -->
+      <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+          <div class="card border-primary">
+            <div class="card-header text-primary fw-semibold">Scenario A — Save First</div>
+            <div class="card-body">
+              <div class="mb-2">
+                <label class="form-label small mb-1">Payment (same end date)</label>
+                <input type="text" id="a-payment-same" class="form-control form-control-sm" readonly>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small mb-1">Payment (extended term)</label>
+                <input type="text" id="a-payment-extended" class="form-control form-control-sm" readonly>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small mb-1">Months to loan-free (Δ vs baseline)</label>
+                <input type="text" id="a-months-free" class="form-control form-control-sm" readonly>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small mb-1">Rent during saving period</label>
+                <input type="text" id="a-rent-cost" class="form-control form-control-sm" readonly>
+              </div>
+              <div class="mb-0">
+                <label class="form-label small mb-1">Total cost incl. rent (Δ vs baseline)</label>
+                <input type="text" id="a-total-cost" class="form-control form-control-sm" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card border-success">
+            <div class="card-header text-success fw-semibold">Scenario B — Overpay Now</div>
+            <div class="card-body">
+              <div class="mb-2">
+                <label class="form-label small mb-1">Payment (same end date)</label>
+                <input type="text" id="b-payment-same" class="form-control form-control-sm" readonly>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small mb-1">Payment (extended term)</label>
+                <input type="text" id="b-payment-extended" class="form-control form-control-sm" readonly>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small mb-1">Months to loan-free (Δ vs baseline)</label>
+                <input type="text" id="b-months-free" class="form-control form-control-sm" readonly>
+              </div>
+              <div class="mb-0">
+                <label class="form-label small mb-1">Actual total paid (Δ vs baseline)</label>
+                <input type="text" id="b-total-cost" class="form-control form-control-sm" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Charts -->
+      <div class="mb-4">
+        <p class="chart-title">Total Cost Comparison</p>
+        <div id="comparison-chart"></div>
+      </div>
+
+      <div class="mb-4">
+        <p class="chart-title">Loan Balance Over Time</p>
+        <div id="balance-chart"></div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <script src="vendor/d3.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

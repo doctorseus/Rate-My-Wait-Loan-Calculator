@@ -1,0 +1,22 @@
+body {
+  background: #f8f9fa;
+}
+
+.chart-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+#balance-chart svg,
+#savings-chart svg {
+  display: block;
+  width: 100%;
+}
+
+.chart-axis text {
+  font-size: 11px;
+}
